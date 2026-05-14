@@ -1,0 +1,232 @@
+/* TODO: Implementa un reset básico */
+*{ /*selecciona todos los elementos*/
+margin: 0; /*elimina margenes por defecto*/
+padding: 0;/*elimina espacios internos por defecto*/
+box-sizing: border-box;/*hace mas facil controlar el tamaño de los elementos*/
+}
+/* TODO: Configura el html */
+html {
+  /* font-size debe ser 100% para accesibilidad */
+    font-size: 100%;
+}
+
+/* TODO: Estilos base del body */
+body {
+font-family: Arial, sans-serif; /* font-family con fuentes del sistema */
+ font-size: 1rem; /* font-size en rem */
+ line-height: 1.5; /* line-height apropiado */
+  color: var(--color-texto);/* color texto*/
+  background-color: var(--color-fondo); /* background-color */
+
+}
+
+
+
+
+
+/* TODO: Define variables usando HSL */
+:root {
+  /* Color primario base usando HSL */
+    --color-primario: hsl(190, 70%, 60%);
+    
+  /* Variación clara del color primario */
+    --color-primario-claro: hsl(190, 70%, 90%);   
+    
+  /* Variación oscura del color primario */
+--color-primario-oscuro: hsl(190, 67%, 22%);
+
+/*paleta completa variando el hue*/
+--color-extra1: hsl(220, 70%, 60%);/*sobre el color principal solo se sumo 20 a cada valor de hue para crear una paleta armonica*/
+--color-extra2: hsl(240, 70%, 60%); 
+--color-extra3: hsl(260, 70%, 60%);
+--color-extra4: hsl(280, 70%, 60%);
+--color-extra5: hsl(300, 70%, 60%);
+
+/*  MODO OSCURO */
+[data-theme="dark"] {
+  /* Invertimos el Lightness:
+     - Colores claros → oscuros (L baja)
+     - Colores oscuros → claros (L sube)
+     - Mantenemos el mismo Hue para conservar identidad
+  */
+
+  --color-primario: hsl(190, 80%, 60%);
+  --color-primario-claro: hsl(190, 80%, 10%);
+  --color-primario-oscuro: hsl(190, 80%, 90%);
+
+  /* Texto y fondo invertidos */
+  --color-texto: hsl(190, 41%, 80%);
+  --color-fondo: hsl(190, 41%, 30%);
+
+  /* Extras para tarjetas */
+  --color-tarjeta: hsl(222, 20%, 15%);
+  --color-sombra: rgba(0, 0, 0, 0.5);
+}
+
+/*busque un color celeste que me funcione y fui jugando con el lightness hasta que me gusto el diseño en la pagina y todos los textos se pudieran leer bien*/
+
+  /* Colores de texto y fondo */
+--color-texto: hsl(190, 41%, 30%);
+--color-fondo: hsl(190, 67%, 53%);
+
+  /* Espaciado */
+--espaciado : 1.5rem;
+
+}
+
+/*
+ * INVESTIGACIÓN: ¿Qué es HSL y por qué usarlo?
+ * 
+ * TODO: Responde estas preguntas en este comentario:
+ * 
+ * 1. ¿Qué significa cada valor en hsl()?
+ *    - H (Hue): color base 
+ *    - S (Saturation): intensidad del color
+ *    - L (Lightness): que tan claro u oscuro es el color
+ * 
+ * 2. ¿Por qué HSL puede ser más útil que HEX o RGB?
+ *    Escribe al menos 2 razones:
+ *    - es mas facil crear variaciones de claro y obscuro cambiando solo el valor de Lightness
+ *    -es mas intuitivo para diseñar colores visualmente 
+ * 
+ * 3. Ejemplo práctico: ¿Cuándo usarías HSL en un proyecto real?
+ *    - para crear un tema de colores consistente facil de ajustar y en la misma ganma de colores
+ */
+
+ /* TODO: Estiliza el header usando Flexbox */
+.header {
+  /* background-color usando variable */
+background-color: var(--color-primario-claro);
+  /* padding usando rem */
+padding: 1.5em;
+  /* box-shadow sutil */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.header-contenido {
+  /* max-width para limitar ancho */
+max-width: 1200px;
+  /* margin: 0 auto para centrar */
+margin: 0 auto;
+  /* padding usando rem */
+padding: 1.5rem;
+  /* text-align: center */
+    text-align: center;
+}
+
+.titulo-principal {
+  /* font-size usando rem (2.5rem - 3rem) */
+font-size: 2.5rem;
+  /* margin-bottom usando rem */
+margin-bottom: 0.5rem;
+  /* color usando variable HSL */
+    color: var(--color-texto);
+}
+
+.descripcion {
+  /* font-size usando rem */
+font-size: 1.25rem;
+  /* color más claro para contraste */
+color: var(--color-primario);
+}
+
+/* TODO: Implementa Grid para la galería */
+.contenedor {
+  /* max-width usando rem */
+max-width: 75rem;
+  /* margin: 0 auto */
+margin: 0 auto;
+  /* padding usando rem */
+padding: 1.5rem;
+}
+
+.galeria {
+  /* display: grid */
+display: grid;
+  /* grid-template-columns: 3 columnas iguales con repeat() */
+grid-template-columns: repeat(3, 1fr);
+  /* gap entre tarjetas */
+gap: 1.5rem;
+}
+/* TODO: Estiliza las tarjetas */
+.foto-tarjeta {
+ /* background-color */
+    background-color: var(--color-primario-claro);
+ /* border-radius */
+    border-radius: 0.5rem;
+  /* box-shadow */
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* overflow: hidden para esquinas redondeadas de imagen */
+overflow: hidden;
+  /* transition para hover */
+transition: transform 0.3s ease;
+}
+
+.foto-tarjeta img {
+  /* width: 100% */
+width: 100%;
+  /* height: 250px */
+height: 250px;
+  /* object-fit: cover */
+object-fit: cover;
+  /* display: block */
+display: block;
+}
+
+.foto-info {
+  /* padding usando rem */
+padding: 1rem;
+
+}
+
+.foto-titulo {
+  /* font-size usando rem */
+font-size: 1.25rem;
+  /* margin-bottom */
+margin-bottom: 0.5rem;
+  /* color usando variable */
+color: var(--color-primario-oscuro);
+}
+
+.foto-descripcion {
+  /* font-size usando rem */
+font-size: 1rem;
+  /* color más claro */
+color: var(--color-primario);
+  /* margin: 0 */
+margin: 0;
+}
+
+/* TODO: Efecto hover */
+.foto-tarjeta:hover {
+  /* transform: translateY(-4px) */
+transform: translateY(-4px);
+  /* box-shadow más pronunciada */
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* TODO: Estiliza el footer */
+.footer {
+  /* background-color usando variable oscura */
+  background-color: var(--color-primario-oscuro);
+  /* color claro */
+  color: var(--color-primario-claro);
+  /* text-align: center */
+  text-align: center;
+  /* padding usando rem */
+  padding: 1.5rem;
+  /* margin-top usando rem */
+  margin-top: 1.5rem;
+}
+/*tablets 2 columnas*/
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/*moviles 1 columna*/
+@media (max-width: 480px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+}
